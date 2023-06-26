@@ -44,11 +44,15 @@ app.objects.append(Cube3D(app,pg.Color("red"))) # Ya dont need this, just so the
 
 def running():
     while True:
-        key = pg.key.get_pressed()
-        if key[pg.K_SPACE]:
-            print('Pressed Space!')
+        try:
+            key = pg.key.get_pressed()
+            if key[pg.K_SPACE]:
+                print('Pressed Space!')
+        except pg.error:
+            pass
 
 app.addfunc(running)
 app.run()
 ```
-
+---
+Also, if you have noticed it, you need to add a basic error sorting, Because the function still runs for one more time before exiting, so it gives an error. If you dont want this, do as shown. If you do not care, you can delete the  ``try`` statement and ``except`` statement.
